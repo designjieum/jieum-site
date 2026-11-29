@@ -65,6 +65,9 @@ node scripts/capture-case.cjs public/images/portfolio 아이디=https://사이�
 | lumiclean.webp / thumbs-mockup/lumiclean.webp | 입주청소 · 루미클린 | 425×전체 높이 / 800×800 | — / 1:1 | 팝업 전체 화면 / 카드 목업 썸네일 |
 | nusulee.jpg / thumbs-mockup/nusulee.webp | 누수탐지 · 누수리 (실제 고객) | 425×전체 높이 / 800×800 | — / 1:1 | 팝업 전체 화면 / 카드 목업 썸네일 |
 | baekkot.webp / thumbs-mockup/baekkot.webp | 요양원 · 배꽃너싱홈 (실제 고객) | 425×전체 높이 / 800×800 | — / 1:1 | 팝업 전체 화면 / 카드 목업 썸네일 |
+| rootone.webp / thumbs-mockup/rootone.webp | 학원 · 루트원 학원 | 425×전체 높이 / 800×800 | — / 1:1 | 팝업 전체 화면 / 카드 목업 썸네일 |
+| rankstudio.webp / thumbs-mockup/rankstudio.webp | 마케팅 대행 · 랭크스튜디오 | 425×전체 높이 / 800×800 | — / 1:1 | 팝업 전체 화면 / 카드 목업 썸네일 |
+| maisondecroute.webp / thumbs-mockup/maisondecroute.webp | 베이커리 · 메종 드 크루트 | 425×전체 높이 / 800×800 | — / 1:1 | 팝업 전체 화면 / 카드 목업 썸네일 |
 
 ## 이미지별 상세
 
@@ -75,7 +78,7 @@ node scripts/capture-case.cjs public/images/portfolio 아이디=https://사이�
 - 구성: 왼쪽에 "디자인 지음 / 업종별 홈페이지 사례"(홈페이지 단어만 주황 면), 아래 "사장님 업종부터 찾아보세요. 13만원 정찰제 · 전국 비대면 제작". 오른쪽에 사례 썸네일 12개를 4열로 엇갈려 배치하고 위·오른쪽으로 잘리게 둠.
 - 다시 만들 때: 썸네일 구성을 바꾸고 싶으면 대표 사례 썸네일로 같은 구도를 유지합니다.
 
-### 사례 화면 (59곳)
+### 사례 화면 (62곳)
 - 경로: `/public/images/portfolio/아이디.webp`, `/public/images/portfolio/thumbs-mockup/아이디.webp`
 - 사용: 카드(메인 「지음이 만든 홈페이지」, 업종별 사례 페이지)는 썸네일, 자세히 보기 팝업은 전체 화면
 - 카드 썸네일은 모니터·휴대폰 목업(800×800 정사각)입니다. 예전 3:4 썸네일(`thumbs/`)은 쓰지 않아서 지웠습니다.

@@ -70,6 +70,8 @@ export interface CaseStudy {
   // 카드에 보이는 한 줄: 실제 고객은 사장님 한마디, 시안은 이렇게 만들었어요
   headline: string;
   review?: { quote: string; author: string };
+  // PC 화면을 스크롤하며 보여 주는 영상 (있으면 자세히 보기에 나옴). public/videos/아이디-scroll.mp4 + 첫 장면 webp
+  video?: { src: string; poster: string };
 }
 
 export const STREET = {
@@ -80,6 +82,7 @@ export const STREET = {
   exampleProblemLabel: "이 업종에서 자주 듣는 고민",
   solutionLabel: "이렇게 만들었어요",
   reviewLabel: "사장님 한마디",
+  pcVideoLabel: "PC 화면",
   detailLabel: "자세히 보기",
   siteLinkLabel: "사이트 보기",
   exampleSiteLinkLabel: "사이트 둘러보기",
@@ -113,11 +116,11 @@ export const GROUPS: { id: GroupId; name: string }[] = [
 // (여기 없는 사례는 맨 뒤에 content.ts 순서대로)
 export const GROUP_ORDER: Record<GroupId, string[]> = {
   1: ["lumiclean", "nusulee", "awningspace", "cleancut", "cleanon", "julnoon", "nusudaepyo", "weolcheon", "barodam", "bareunteo", "sonbom", "toomyeong", "cheongeum", "haruzip", "deundeun", "bbodeuk", "okhome", "orangead"],
-  2: ["aether", "cheongramjae", "noteend", "kkujun", "pilatesjyoung", "ggotggot", "hwadam", "gyeolon", "dalbit", "bomgyeol", "miso", "freshfruit", "lowhigh"],
+  2: ["maisondecroute", "aether", "cheongramjae", "noteend", "kkujun", "pilatesjyoung", "ggotggot", "hwadam", "gyeolon", "dalbit", "bomgyeol", "miso", "freshfruit", "lowhigh"],
   3: ["baekkot", "hansarang", "reborn", "harmony", "ongyeol", "ulsanems", "neulgyeot", "malgeun"],
   4: ["saessak", "jianlaw", "cheonglim", "jeongpyo", "hyean", "hanul", "baro", "dodum", "jeongyeon", "saebom", "bareungil"],
-  5: ["ladog", "neulsoop", "hangyeol", "soridam", "minerae", "raun", "forme"],
-  6: ["saebit", "stocklog"],
+  5: ["rootone", "ladog", "neulsoop", "hangyeol", "soridam", "minerae", "raun", "forme"],
+  6: ["rankstudio", "saebit", "stocklog"],
 };
 
 export const casesInGroup = (id: GroupId) => {
@@ -888,6 +891,7 @@ export const CASES: CaseStudy[] = [
     group: 2,
     image: "/images/portfolio/aether.webp",
     thumb: "/images/portfolio/thumbs-mockup/aether.webp",
+    video: { src: "/videos/aether-scroll.mp4", poster: "/videos/aether-scroll.webp" },
     siteUrl: "https://aether-6kn.pages.dev/",
     problem: "1:1·2:1 프라이빗 수업이라 가격대가 있어서, 운동이 처음이거나 통증이 있는 분들은 내 몸에 맞을지부터 망설여요.",
     solution: "상담·체형 확인부터 맞춤 수업, 운동 노트, 4주마다 다시 확인까지 네 단계를 보여 주고, 프로그램별 요금과 기구·강사진, 자주 묻는 질문을 정리해 1:1 체험 레슨 예약으로 이었어요.",
@@ -901,6 +905,7 @@ export const CASES: CaseStudy[] = [
     group: 1,
     image: "/images/portfolio/lumiclean.webp",
     thumb: "/images/portfolio/thumbs-mockup/lumiclean.webp",
+    video: { src: "/videos/lumiclean-scroll.mp4", poster: "/videos/lumiclean-scroll.webp" },
     siteUrl: "https://lumiclean.pages.dev/",
     problem: "청소를 맡기고 집을 비우면 제대로 됐는지 확인하기 어렵고, 아이나 반려동물이 있으면 세제 냄새와 안전도 걱정돼요.",
     solution: "직영팀·안심 세제·직접 검수·사진 리포트 네 가지 약속을 먼저 보여 주고, 청소 종류별 평당 가격과 카톡으로 받는 공간별 전·후 사진, 3일 무상 A/S를 정리해 카톡 견적으로 이었어요.",
@@ -915,6 +920,7 @@ export const CASES: CaseStudy[] = [
     group: 1,
     image: "/images/portfolio/nusulee.jpg",
     thumb: "/images/portfolio/thumbs-mockup/nusulee.webp",
+    video: { src: "/videos/nusulee-scroll.mp4", poster: "/videos/nusulee-scroll.webp" },
     siteUrl: "https://nusulee.co.kr/",
     problem: "윗집 누수 하나에 탐지, 배관 공사, 아랫집 복구, 보험 서류까지 업체를 따로 알아봐야 해서 손님들이 어디서부터 시작할지 막막해했어요.",
     solution: "상담부터 탐지·수리·피해복구·보험 청구·사후관리까지 여섯 단계를 한 업체가 맡는다는 걸 보여 주고, 특허 공법과 자격증, 보험으로 되는 것과 안 되는 것, 무료 항목을 정리해 부산·경남 다섯 지점 전화로 이었어요.",
@@ -929,10 +935,53 @@ export const CASES: CaseStudy[] = [
     group: 3,
     image: "/images/portfolio/baekkot.webp",
     thumb: "/images/portfolio/thumbs-mockup/baekkot.webp",
+    video: { src: "/videos/baekkot-scroll.mp4", poster: "/videos/baekkot-scroll.webp" },
     siteUrl: "https://xn--js0bp7a02sxxgk6z.com/",
     problem: "다인실 없이 1·2인실만 운영하는 곳인데, 보호자분들은 사진 몇 장만으로는 부모님이 하루를 어떻게 보내실지 그려 보기 어려워했어요.",
     solution: "조용한 1·2인실과 문 앞 소나무공원, 재활 걷기를 먼저 보여 주고, 아침부터 밤 야간 근무까지 하루 일과와 등급·치매·부부 입소 같은 질문을 정리해 전화·네이버 방문상담 예약으로 이었어요.",
     headline: "부모님이 보내실 하루를 시간대별로 그려 보여 줬어요.",
+  },
+  {
+    id: "rootone",
+    category: "학원",
+    name: "루트원 학원",
+    isReal: false,
+    group: 5,
+    image: "/images/portfolio/rootone.webp",
+    thumb: "/images/portfolio/thumbs-mockup/rootone.webp",
+    video: { src: "/videos/rootone-scroll.mp4", poster: "/videos/rootone-scroll.webp" },
+    siteUrl: "https://rootone.pages.dev/",
+    problem: "수학·영어·독서논술을 한곳에서 가르쳐도, 부모님은 우리 아이 학년에 무엇을 어떻게 배우는지, 학원에 있는 동안 뭘 했는지 알기 어려워 상담을 망설였어요.",
+    solution: "저학년·중학년·고학년별 세 과목 커리큘럼과 매일 알림·월간 리포트 같은 학습 관리, 강사진과 공간, 수강료·보강 질문을 정리해 무료 진단평가 예약과 퀵 상담으로 이었어요.",
+    headline: "우리 아이 지금 위치부터 무료 진단평가로 확인하게 했어요.",
+  },
+  {
+    id: "rankstudio",
+    category: "마케팅 대행",
+    name: "랭크스튜디오",
+    isReal: false,
+    group: 6,
+    image: "/images/portfolio/rankstudio.webp",
+    thumb: "/images/portfolio/thumbs-mockup/rankstudio.webp",
+    video: { src: "/videos/rankstudio-scroll.mp4", poster: "/videos/rankstudio-scroll.webp" },
+    siteUrl: "https://rankstudio.pages.dev/",
+    problem: "대행사에 맡겨 올린 순위가 한 달 만에 빠지는 일을 겪은 사장님들은, 어느 대행사든 다 비슷해 보여서 다시 맡기기를 꺼려요.",
+    solution: "공장형 대행사와 노출 방식·로직 변경 대응·소통 방식을 나란히 비교하고, 플레이스·커머스·통합검색 솔루션과 순위 변화 사례, 무료 진단부터 시작하는 진행 과정을 보여 줘 무료 순위 확인 신청으로 이었어요.",
+    headline: "숫자만 올리는 대행사와 무엇이 다른지 나란히 비교해 보여 줬어요.",
+  },
+  {
+    id: "maisondecroute",
+    category: "베이커리",
+    name: "메종 드 크루트",
+    isReal: false,
+    group: 2,
+    image: "/images/portfolio/maisondecroute.webp",
+    thumb: "/images/portfolio/thumbs-mockup/maisondecroute.webp",
+    video: { src: "/videos/maisondecroute-scroll.mp4", poster: "/videos/maisondecroute-scroll.webp" },
+    siteUrl: "https://maisondecroute.pages.dev/",
+    problem: "빵 이름이 프랑스어라 처음 온 손님은 뭘 골라야 할지 몰랐고, 갓 나온 빵 시간이나 휴무·조기 마감을 모르고 왔다가 헛걸음하기도 했어요.",
+    solution: "하루 네 번 오븐 나오는 시간표와 처음 오면 고를 시그니처 여섯 가지, 분류별 메뉴·가격·알레르기 표시를 정리하고, 사진 세 장으로 찾아오는 길과 소식을 보여 줘 길찾기와 카톡 단체 주문 문의로 이었어요.",
+    headline: "오븐 나오는 시간에 맞춰 오시면 가장 바삭할 때 만나요.",
   },
 ];
 
