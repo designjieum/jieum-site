@@ -68,6 +68,7 @@ node scripts/capture-case.cjs public/images/portfolio 아이디=https://사이�
 | rootone.webp / thumbs-mockup/rootone.webp | 학원 · 루트원 학원 | 425×전체 높이 / 800×800 | — / 1:1 | 팝업 전체 화면 / 카드 목업 썸네일 |
 | rankstudio.webp / thumbs-mockup/rankstudio.webp | 마케팅 대행 · 랭크스튜디오 | 425×전체 높이 / 800×800 | — / 1:1 | 팝업 전체 화면 / 카드 목업 썸네일 |
 | maisondecroute.webp / thumbs-mockup/maisondecroute.webp | 베이커리 · 메종 드 크루트 | 425×전체 높이 / 800×800 | — / 1:1 | 팝업 전체 화면 / 카드 목업 썸네일 |
+| seowol.webp / thumbs-mockup/seowol.webp / scroll/seowol.webp | 공인노무사 · 노동법률사무소 서월 (실제 고객) | 425×전체 높이 / 800×800 / 1200×전체 높이 | — / 1:1 / — | 팝업 전체 화면 / 카드 목업 썸네일 / 팝업 PC 화면 자동 스크롤 |
 
 ## 이미지별 상세
 

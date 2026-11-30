@@ -125,7 +125,7 @@ export const GROUP_ORDER: Record<GroupId, string[]> = {
   1: ["lumiclean", "nusulee", "awningspace", "cleancut", "cleanon", "julnoon", "nusudaepyo", "weolcheon", "barodam", "bareunteo", "sonbom", "toomyeong", "cheongeum", "haruzip", "deundeun", "bbodeuk", "okhome", "orangead"],
   2: ["maisondecroute", "aether", "cheongramjae", "noteend", "kkujun", "pilatesjyoung", "ggotggot", "hwadam", "gyeolon", "dalbit", "bomgyeol", "miso", "freshfruit", "lowhigh"],
   3: ["baekkot", "hansarang", "reborn", "harmony", "ongyeol", "ulsanems", "neulgyeot", "malgeun"],
-  4: ["saessak", "jianlaw", "cheonglim", "jeongpyo", "hyean", "hanul", "baro", "dodum", "jeongyeon", "saebom", "bareungil"],
+  4: ["seowol", "saessak", "jianlaw", "cheonglim", "jeongpyo", "hyean", "hanul", "baro", "dodum", "jeongyeon", "saebom", "bareungil"],
   5: ["rootone", "ladog", "neulsoop", "hangyeol", "soridam", "minerae", "raun", "forme"],
   6: ["rankstudio", "saebit", "stocklog"],
 };
@@ -159,6 +159,21 @@ export const MAIN_CASE_IDS = ["nusulee", "pilatesjyoung", "ladog", "cheongramjae
 
 // 새로 만든 사례를 앞에
 export const CASES: CaseStudy[] = [
+  {
+    id: "seowol",
+    category: "공인노무사",
+    name: "노동법률사무소 서월",
+    location: "수원 인계동",
+    isReal: true,
+    group: 4,
+    image: "/images/portfolio/seowol.webp",
+    thumb: "/images/portfolio/thumbs-mockup/seowol.webp",
+    pcShot: "/images/portfolio/scroll/seowol.webp",
+    siteUrl: "https://swhr.co.kr/",
+    problem: "해고·임금체불을 겪은 근로자와 괴롭힘 조사·인사노무 자문이 필요한 사업주가 함께 찾는 곳이라, 누가 와도 내 이야기라고 느껴야 했어요.",
+    solution: "첫 화면 아래에서 근로자와 사업주가 자기 상황부터 고르게 하고, 노동위원회 사건부터 노동법 교육까지 일곱 업무와 대표 노무사가 직접 맡는 업무 방식, 실제 업무사례와 비용·비밀보장 FAQ를 정리해 전화·문자 상담으로 이었어요.",
+    headline: "근로자와 사업주가 각자 자기 상황부터 고르게 했어요.",
+  },
   {
     id: "hanul",
     category: "행정사",

@@ -1,5 +1,5 @@
-import { useEffect, useRef } from "react";
-import { ArrowUpRight, X } from "lucide-react";
+import { useEffect, useRef, useState, type CSSProperties } from "react";
+import { ArrowUpRight, Lock, X } from "lucide-react";
 import { STREET, type CaseStudy } from "@/lib/content";
 import { CtaLink } from "@/components/sections/CtaLink";
 import { caseLabel } from "@/lib/case-label";
@@ -98,8 +98,12 @@ export function CaseDialog({ caseStudy, onClose }: CaseDialogProps) {
                 )}
               </dl>
 
-              {caseStudy.video && (
-                <PcVideo caseStudy={caseStudy} video={caseStudy.video} />
+              {caseStudy.pcShot ? (
+                <PcScroll caseStudy={caseStudy} src={caseStudy.pcShot} />
+              ) : (
+                caseStudy.video && (
+                  <PcVideo caseStudy={caseStudy} video={caseStudy.video} />
+                )
               )}
             </div>
 
@@ -161,6 +165,70 @@ function SiteLink({
       />
       <span className="sr-only">(새 창)</span>
     </a>
+  );
+}
+
+// PC 화면 스크롤 (스크린샷 버전): 영상과 같은 브라우저 창 모양 안에서 전체 스크린샷을 천천히 내림.
+// 길이에 맞춰 속도를 정하고, 마우스를 올리면 멈춤. 모션 줄이기 설정이면 움직이지 않고 직접 스크롤
+function PcScroll({ caseStudy, src }: { caseStudy: CaseStudy; src: string }) {
+  const [duration, setDuration] = useState<number>();
+  const host = caseStudy.siteUrl
+    ? new URL(caseStudy.siteUrl).hostname
+    : undefined;
+  return (
+    <figure className="mt-10">
+      <figcaption className="text-[13px] font-semibold text-muted">
+        {STREET.pcVideoLabel}
+      </figcaption>
+      <div className="mt-2 flex aspect-[3/2] w-full flex-col">
+        <div className="flex min-h-0 flex-1 flex-col overflow-hidden rounded-[8px] border border-black/10 bg-white shadow-[0_6px_20px_rgb(0_0_0/0.12)]">
+          {/* 상단바: 왼쪽 점 3개, 가운데 주소 */}
+          <div
+            aria-hidden="true"
+            className="relative flex h-7 shrink-0 items-center bg-[#eceeee] px-3"
+          >
+            <span className="flex gap-1.5">
+              <span className="size-2.5 rounded-full bg-[#ff5f57]" />
+              <span className="size-2.5 rounded-full bg-[#febc2e]" />
+              <span className="size-2.5 rounded-full bg-[#28c840]" />
+            </span>
+            {host && (
+              <span className="absolute inset-x-0 mx-auto flex h-[18px] w-[min(58%,22rem)] items-center justify-center gap-1 rounded-[5px] bg-[#f8fafa] text-[11px] text-[#5e6166]">
+                <Lock className="size-2.5" strokeWidth={2.5} />
+                {host}
+              </span>
+            )}
+          </div>
+          {/* 화면 칸: container 높이(100cqh)를 기준으로 끝까지 내림 */}
+          <div className="group min-h-0 flex-1 overflow-hidden [container-type:size] motion-reduce:overflow-y-auto">
+            <img
+              src={src}
+              alt={`${caseStudy.name} 홈페이지 PC 화면 전체`}
+              width={1200}
+              decoding="async"
+              onLoad={(e) => {
+                const img = e.currentTarget;
+                // 화면 높이 대비 페이지 길이만큼 시간을 늘림 (긴 페이지일수록 천천히)
+                setDuration(
+                  Math.max(16, (img.naturalHeight / img.naturalWidth) * 6),
+                );
+              }}
+              style={
+                duration
+                  ? ({
+                      "--pc-scroll-duration": `${duration}s`,
+                    } as CSSProperties)
+                  : undefined
+              }
+              className={cn(
+                "block h-auto w-full group-hover:[animation-play-state:paused] motion-reduce:animate-none",
+                duration && "animate-pc-scroll",
+              )}
+            />
+          </div>
+        </div>
+      </div>
+    </figure>
   );
 }
 
