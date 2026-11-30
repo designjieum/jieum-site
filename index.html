@@ -230,6 +230,20 @@
     </main>
   </div>
   <script type="module" src="/src/main.tsx"></script>
+
+  <!-- 네이버 검색광고 전환추적 공통(유입) 스크립트. 관리자 경로(/admin)는 통계에서 제외 -->
+  <script type="text/javascript" src="https://wcs.naver.net/wcslog.js"></script>
+  <script type="text/javascript">
+    if (!/^\/admin(\/|$)/i.test(location.pathname)) {
+      if (!wcs_add) var wcs_add = {};
+      wcs_add["wa"] = "s_eb71b5bf586";
+      if (!_nasa) var _nasa = {};
+      if (window.wcs) {
+        wcs.inflow();
+        wcs_do();
+      }
+    }
+  </script>
 </body>
 
 </html>

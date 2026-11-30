@@ -81,6 +81,35 @@
     <!--seo:summary-->
   </div>
   <script type="module" src="/src/portfolio.tsx"></script>
+
+  <!-- 네이버 검색광고 전환추적 공통(유입) 스크립트. 관리자 경로(/admin)는 통계에서 제외 -->
+  <script type="text/javascript" src="https://wcs.naver.net/wcslog.js"></script>
+  <script type="text/javascript">
+    if (!/^\/admin(\/|$)/i.test(location.pathname)) {
+      if (!wcs_add) var wcs_add = {};
+      wcs_add["wa"] = "s_eb71b5bf586";
+      if (!_nasa) var _nasa = {};
+      if (window.wcs) {
+        wcs.inflow();
+        wcs_do();
+      }
+    }
+  </script>
+  <!-- 전환 1 · 콘텐츠보기: 업종별 사례 페이지 진입 시 1회. 뒤로/앞으로 가기로 캐시된 페이지가 다시 보일 때(bfcache)만 새 진입으로 한 번 더 -->
+  <script type="text/javascript">
+    (function () {
+      if (/^\/admin(\/|$)/i.test(location.pathname)) return;
+      function viewContent() {
+        try {
+          if (window.wcs && typeof wcs.trans === "function") wcs.trans({ type: "view_content" });
+        } catch (e) {}
+      }
+      viewContent();
+      window.addEventListener("pageshow", function (e) {
+        if (e.persisted) viewContent();
+      });
+    })();
+  </script>
 </body>
 
 </html>

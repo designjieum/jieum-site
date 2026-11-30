@@ -2,6 +2,7 @@ import { useId, useState } from "react";
 import { motion, useReducedMotion } from "framer-motion";
 import { Plus } from "lucide-react";
 import { FAQ, PROCESS, SITE } from "@/lib/content";
+import { trackLead } from "@/lib/naver-wcs";
 
 // 간판 다는 3단계 + 자주 묻는 질문 (연회색 배경 한 덩어리)
 export function ProcessFaq() {
@@ -65,6 +66,7 @@ function Faq() {
             href={SITE.talkUrl}
             target="_blank"
             rel="noopener noreferrer"
+            onClick={trackLead}
             className="mt-4 inline-flex h-11 items-center text-[15px] font-bold underline decoration-ink/30 decoration-2 underline-offset-[6px] transition-colors duration-200 ease-out-expo hover:decoration-ink"
           >
             {FAQ.more} →

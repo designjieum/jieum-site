@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { Phone } from "lucide-react";
 import { BUSINESS } from "@/lib/content";
 import { CtaLink } from "@/components/sections/CtaLink";
+import { trackLead } from "@/lib/naver-wcs";
 
 // 모바일 하단 고정 CTA: 히어로를 지나면 나타나고, 마지막 CTA 섹션·푸터가 보이면 숨김
 export function MobileCtaBar() {
@@ -39,6 +40,7 @@ export function MobileCtaBar() {
         {BUSINESS.phoneConfirmed && (
           <a
             href={BUSINESS.phoneHref}
+            onClick={trackLead}
             className="inline-flex h-14 items-center justify-center gap-2 whitespace-nowrap border-2 border-ink px-2 text-[15px] font-bold text-ink max-[359px]:text-[14px]"
           >
             <Phone aria-hidden="true" className="size-4 shrink-0" />

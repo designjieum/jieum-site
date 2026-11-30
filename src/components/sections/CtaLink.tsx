@@ -1,6 +1,7 @@
 import { MessageCircle } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { CTA_LABEL, SITE } from "@/lib/content";
+import { trackLead } from "@/lib/naver-wcs";
 
 interface CtaLinkProps {
   label?: string;
@@ -15,6 +16,7 @@ export function CtaLink({ label = CTA_LABEL, size = "lg", className }: CtaLinkPr
       href={SITE.talkUrl}
       target="_blank"
       rel="noopener noreferrer"
+      onClick={trackLead}
       className={cn(
         "group inline-flex items-center justify-center gap-2 whitespace-nowrap bg-sign font-bold text-ink",
         "transition-transform duration-300 ease-pop hover:-translate-y-0.5 active:translate-y-0",
