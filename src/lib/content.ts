@@ -3,7 +3,7 @@
 
 export const SITE = {
   name: "디자인 지음",
-  category: "매장, 브랜드, 기업 맞춤",
+  category: "소상공인 · 중소기업 맞춤",
   talkUrl: "https://talk.naver.com/ct/wlw7vhe",
   instagramUrl: "https://www.instagram.com/jieum.homepage/",
   blogUrl: "https://blog.naver.com/design-jieum",
@@ -37,17 +37,22 @@ export const PORTFOLIO_NAV = [
 export const CTA_LABEL = "톡톡으로 무료 상담 받기";
 
 export const HERO = {
-  kicker: "템플릿이 아닌 직접 디자인하고 코딩하는 홈페이지 · 13만원 정찰제",
+  kicker: "전화 한 통, 예약 한 건이 더 들어오는 홈페이지",
   // sign: true인 단어는 간판(주황 면)으로 점등, join: true면 다음 조각과 띄우지 않고 붙임
   titleLines: [
     [{ text: "홈페이지", sign: true }, { text: "보고" }],
     [{ text: "손님이" }, { text: "연락해요." }],
   ],
   desc: [
-    "사장님 이야기를 먼저 듣고,",
-    "전화·예약이 오는 홈페이지를 1주 안에 열어 드려요.",
+    "검색해서 들어온 손님이 그냥 나가지 않고,",
+    "전화하고 예약하게 만드는 홈페이지를 만들어 드립니다.",
   ],
-  secondary: { label: "만든 홈페이지 먼저 보기", href: "#street" },
+  call: {
+    label: "바로 전화하기",
+    number: BUSINESS.phone,
+    href: BUSINESS.phoneHref,
+    note: "연중무휴 09:00~22:00 상담",
+  },
   facts: [
     { value: "13만원", label: "VAT 포함" },
     { value: "0원", label: "월 관리비" },
@@ -72,6 +77,8 @@ export interface CaseStudy {
   review?: { quote: string; author: string };
   // PC 화면을 스크롤하며 보여 주는 영상 (있으면 자세히 보기에 나옴). public/videos/아이디-scroll.mp4 + 첫 장면 webp
   video?: { src: string; poster: string };
+  // PC 전체 스크린샷 (폭 1200px webp). 있으면 영상 대신 브라우저 창 안에서 자동 스크롤. public/images/portfolio/scroll/아이디.webp
+  pcShot?: string;
 }
 
 export const STREET = {
@@ -949,7 +956,7 @@ export const CASES: CaseStudy[] = [
     group: 5,
     image: "/images/portfolio/rootone.webp",
     thumb: "/images/portfolio/thumbs-mockup/rootone.webp",
-    video: { src: "/videos/rootone-scroll.mp4", poster: "/videos/rootone-scroll.webp" },
+    pcShot: "/images/portfolio/scroll/rootone.webp",
     siteUrl: "https://rootone.pages.dev/",
     problem: "수학·영어·독서논술을 한곳에서 가르쳐도, 부모님은 우리 아이 학년에 무엇을 어떻게 배우는지, 학원에 있는 동안 뭘 했는지 알기 어려워 상담을 망설였어요.",
     solution: "저학년·중학년·고학년별 세 과목 커리큘럼과 매일 알림·월간 리포트 같은 학습 관리, 강사진과 공간, 수강료·보강 질문을 정리해 무료 진단평가 예약과 퀵 상담으로 이었어요.",

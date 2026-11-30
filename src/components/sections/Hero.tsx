@@ -1,7 +1,8 @@
 import { Fragment } from "react";
-import { ArrowDown } from "lucide-react";
+import { Phone } from "lucide-react";
 import { HERO } from "@/lib/content";
 import { CtaLink } from "@/components/sections/CtaLink";
+import { trackLead } from "@/lib/naver-wcs";
 
 export function Hero() {
   let wordIndex = 0;
@@ -45,15 +46,19 @@ export function Hero() {
           ))}
         </p>
 
-        <div className="mt-8 flex flex-col gap-4 sm:flex-row sm:items-center sm:gap-8">
+        <div className="mt-8 flex flex-col gap-4 sm:flex-row sm:items-start sm:gap-4">
           <CtaLink className="w-full sm:w-auto" />
-          <a
-            href={HERO.secondary.href}
-            className="inline-flex h-11 items-center justify-center gap-1.5 text-[15px] font-semibold text-ink underline decoration-unlit decoration-2 underline-offset-[6px] transition-colors duration-200 ease-out-expo hover:decoration-ink sm:justify-start"
-          >
-            {HERO.secondary.label}
-            <ArrowDown aria-hidden="true" className="size-4" />
-          </a>
+          <div className="flex flex-col items-center gap-2 sm:items-start">
+            <a
+              href={HERO.call.href}
+              onClick={trackLead}
+              className="inline-flex h-14 w-full items-center justify-center gap-2 whitespace-nowrap border-2 border-ink px-6 text-[16px] font-bold text-ink transition-colors duration-200 ease-out-expo hover:bg-ink hover:text-wall sm:w-auto"
+            >
+              <Phone aria-hidden="true" className="size-4 shrink-0" />
+              {HERO.call.label} <span className="tabular-nums">{HERO.call.number}</span>
+            </a>
+            <span className="text-[13px] text-muted">{HERO.call.note}</span>
+          </div>
         </div>
 
         {/* 합계 줄: 견적서 맨 아래 줄처럼 괘선으로 구분 */}
