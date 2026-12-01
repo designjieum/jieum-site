@@ -65,6 +65,7 @@ node scripts/capture-case.cjs public/images/portfolio 아이디=https://사이�
 | lumiclean.webp / thumbs-mockup/lumiclean.webp | 입주청소 · 루미클린 | 425×전체 높이 / 800×800 | — / 1:1 | 팝업 전체 화면 / 카드 목업 썸네일 |
 | nusulee.jpg / thumbs-mockup/nusulee.webp | 누수탐지 · 누수리 (실제 고객) | 425×전체 높이 / 800×800 | — / 1:1 | 팝업 전체 화면 / 카드 목업 썸네일 |
 | baekkot.webp / thumbs-mockup/baekkot.webp | 요양원 · 배꽃너싱홈 (실제 고객) | 425×전체 높이 / 800×800 | — / 1:1 | 팝업 전체 화면 / 카드 목업 썸네일 |
+| harmonytree.webp / thumbs-mockup/harmonytree.webp / scroll/harmonytree.webp | 피아노 학원 · 하모니트리 피아노 스튜디오 | 425×전체 높이 / 800×800 / 1200×전체 높이 | — / 1:1 / — | 팝업 전체 화면 / 카드 목업 썸네일 / 팝업 PC 화면 자동 스크롤 |
 | rootone.webp / thumbs-mockup/rootone.webp | 학원 · 루트원 학원 | 425×전체 높이 / 800×800 | — / 1:1 | 팝업 전체 화면 / 카드 목업 썸네일 |
 | rankstudio.webp / thumbs-mockup/rankstudio.webp | 마케팅 대행 · 랭크스튜디오 | 425×전체 높이 / 800×800 | — / 1:1 | 팝업 전체 화면 / 카드 목업 썸네일 |
 | maisondecroute.webp / thumbs-mockup/maisondecroute.webp | 베이커리 · 메종 드 크루트 | 425×전체 높이 / 800×800 | — / 1:1 | 팝업 전체 화면 / 카드 목업 썸네일 |

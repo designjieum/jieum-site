@@ -126,7 +126,7 @@ export const GROUP_ORDER: Record<GroupId, string[]> = {
   2: ["maisondecroute", "aether", "cheongramjae", "noteend", "kkujun", "pilatesjyoung", "ggotggot", "hwadam", "gyeolon", "dalbit", "bomgyeol", "miso", "freshfruit", "lowhigh"],
   3: ["baekkot", "hansarang", "reborn", "harmony", "ongyeol", "ulsanems", "neulgyeot", "malgeun"],
   4: ["seowol", "saessak", "jianlaw", "cheonglim", "jeongpyo", "hyean", "hanul", "baro", "dodum", "jeongyeon", "saebom", "bareungil"],
-  5: ["rootone", "ladog", "neulsoop", "hangyeol", "soridam", "minerae", "raun", "forme"],
+  5: ["harmonytree", "rootone", "ladog", "neulsoop", "hangyeol", "soridam", "minerae", "raun", "forme"],
   6: ["rankstudio", "saebit", "stocklog"],
 };
 
@@ -159,6 +159,21 @@ export const MAIN_CASE_IDS = ["nusulee", "pilatesjyoung", "ladog", "cheongramjae
 
 // 새로 만든 사례를 앞에
 export const CASES: CaseStudy[] = [
+  {
+    id: "harmonytree",
+    category: "피아노 학원",
+    name: "하모니트리 피아노 스튜디오",
+    location: "양주 옥정",
+    isReal: false,
+    group: 5,
+    image: "/images/portfolio/harmonytree.webp",
+    thumb: "/images/portfolio/thumbs-mockup/harmonytree.webp",
+    pcShot: "/images/portfolio/scroll/harmonytree.webp",
+    siteUrl: "https://harmonytree.pages.dev/",
+    problem: "유아부터 성인 취미, 예중·예고 입시생까지 함께 배우는 곳이라, 누가 봐도 나에게 맞는 수업이 있는지 바로 알 수 있어야 했어요.",
+    solution: "진도보다 즐거움을 먼저 키우는 교육철학 아래 나이와 목표별 네 가지 1:1 과정, 상담부터 체험 레슨까지 첫 방문 순서, 전공 강사진과 연습실 공간, 과정별 수강료와 자주 묻는 질문을 정리해 1회 무료 체험 레슨 신청과 카카오톡 상담으로 이었어요.",
+    headline: "나이와 목표에 맞는 과정을 고르고 무료 체험 레슨부터 받게 했어요.",
+  },
   {
     id: "seowol",
     category: "공인노무사",
