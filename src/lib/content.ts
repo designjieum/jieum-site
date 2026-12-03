@@ -123,7 +123,7 @@ export const GROUPS: { id: GroupId; name: string }[] = [
 // (여기 없는 사례는 맨 뒤에 content.ts 순서대로)
 export const GROUP_ORDER: Record<GroupId, string[]> = {
   1: ["lumiclean", "nusulee", "awningspace", "cleancut", "cleanon", "julnoon", "nusudaepyo", "weolcheon", "barodam", "bareunteo", "sonbom", "toomyeong", "cheongeum", "haruzip", "deundeun", "bbodeuk", "okhome", "orangead"],
-  2: ["maisondecroute", "aether", "cheongramjae", "noteend", "kkujun", "pilatesjyoung", "ggotggot", "hwadam", "gyeolon", "dalbit", "bomgyeol", "miso", "freshfruit", "lowhigh"],
+  2: ["munglemungle", "maisondecroute", "aether", "cheongramjae", "noteend", "kkujun", "pilatesjyoung", "ggotggot", "hwadam", "gyeolon", "dalbit", "bomgyeol", "miso", "freshfruit", "lowhigh"],
   3: ["baekkot", "hansarang", "reborn", "harmony", "ongyeol", "ulsanems", "neulgyeot", "malgeun"],
   4: ["seowol", "saessak", "jianlaw", "cheonglim", "jeongpyo", "hyean", "hanul", "baro", "dodum", "jeongyeon", "saebom", "bareungil"],
   5: ["harmonytree", "rootone", "ladog", "neulsoop", "hangyeol", "soridam", "minerae", "raun", "forme"],
@@ -159,6 +159,21 @@ export const MAIN_CASE_IDS = ["nusulee", "pilatesjyoung", "ladog", "cheongramjae
 
 // 새로 만든 사례를 앞에
 export const CASES: CaseStudy[] = [
+  {
+    id: "munglemungle",
+    category: "애견유치원",
+    name: "멍글멍글 애견유치원",
+    location: "분당 정자동",
+    isReal: false,
+    group: 2,
+    image: "/images/portfolio/munglemungle.webp",
+    thumb: "/images/portfolio/thumbs-mockup/munglemungle.webp",
+    pcShot: "/images/portfolio/scroll/munglemungle.webp",
+    siteUrl: "https://munglemungle.pages.dev/",
+    problem: "낮 동안 아이를 맡기는 보호자는 우리 아이가 혼자 외롭지 않은지, 낯가림이 심해도 잘 지낼 수 있는지, 비용은 얼마인지부터 걱정하는 곳이었어요.",
+    solution: "1:5 소수정예와 24시간 CCTV 같은 네 가지 약속, 등원부터 하원까지의 하루 일과와 오늘의 알림장, 전담 선생님과 65평 공간, 반별 이용 요금을 숨김없이 정리해 입학 성향 테스트 신청과 카카오톡 상담으로 이었어요.",
+    headline: "보호자가 하루를 안심하고 맡길 수 있게, 성향 테스트부터 신청하게 했어요.",
+  },
   {
     id: "harmonytree",
     category: "피아노 학원",
