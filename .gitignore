@@ -1,27 +1,15 @@
-# Logs
-logs
-*.log
-npm-debug.log*
-yarn-debug.log*
-yarn-error.log*
-pnpm-debug.log*
-lerna-debug.log*
-
 node_modules
-dist
-dist-ssr
-*.local
-
-# Editor directories and files
-.vscode/*
-!.vscode/extensions.json
-.idea
-.DS_Store
-*.suo
-*.ntvs*
-*.njsproj
-*.sln
-*.sw?
-
-# 반응형 검수 스크립트·캡처 (배포 제외)
-qa/
+.next
+out
+qa
+*.tsbuildinfo
+next-env.d.ts
+_source
+# 원본 이미지 (약 400MB, 배포에 쓰지 않음)
+assets-src
+# 작업용 참고 자료
+logo.jpg
+x.png
+인사이트*.png
+참고*.png
+디자인지음_카피라이팅_최종.md

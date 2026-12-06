@@ -1,0 +1,276 @@
+@import "tailwindcss";
+
+/* ── 디자인 토큰 ─────────────────────────────────────────── */
+@theme {
+  /* 색: 5개 토큰만 사용. 면·선은 이 토큰의 투명도로 만든다. */
+  --color-ink: #060e14;
+  --color-paper: #f3f2ee;
+  --color-steel: #6fa8d6;
+  --color-steel-deep: #2f6a9a;
+  --color-mist: #8a97a3;
+
+  /* 글꼴 */
+  --font-sans: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont,
+    "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+  --font-num: var(--font-geist), "Pretendard Variable", sans-serif;
+
+  /* 타입 스케일: 1.25 비율 (16px 기준) */
+  --text-xs: 0.8rem; /* 12.8 */
+  --text-xs--line-height: 1.5;
+  --text-sm: 0.875rem; /* 14 — 보조 */
+  --text-sm--line-height: 1.6;
+  --text-base: 1rem; /* 16 */
+  --text-base--line-height: 1.7;
+  --text-lg: 1.25rem; /* 20 */
+  --text-lg--line-height: 1.6;
+  --text-xl: 1.5625rem; /* 25 */
+  --text-xl--line-height: 1.4;
+  --text-2xl: 1.953rem; /* 31 */
+  --text-2xl--line-height: 1.3;
+
+  /* 모션 토큰 */
+  --ease-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --duration-hover: 300ms;
+}
+
+/* 반응형 제목 크기 (스케일 31 → 61px) */
+@utility text-display {
+  font-size: clamp(1.953rem, 1.2rem + 3.2vw, 3.052rem);
+  line-height: 1.22;
+  letter-spacing: -0.03em;
+}
+
+/* 히어로 메인 제목 (스케일 39 → 76px). 모바일·넓은 화면에서는 첫 줄이 두 줄로 나뉘어 세 줄이 된다 */
+@utility text-hero {
+  font-size: clamp(2.441rem, 0.9rem + 4.4vw, 4.768rem);
+  line-height: 1.15;
+  letter-spacing: -0.03em;
+}
+
+/* 섹션 제목 (스케일 25 → 39px) */
+@utility text-title {
+  font-size: clamp(1.5625rem, 1.1rem + 1.6vw, 2.441rem);
+  line-height: 1.3;
+  letter-spacing: -0.025em;
+}
+
+/* 섹션 상하 여백: 모바일 72px → 데스크톱 128px */
+@utility section-y {
+  padding-block: 72px;
+  @media (width >= 64rem) {
+    padding-block: 128px;
+  }
+}
+
+@utility container-x {
+  width: 100%;
+  max-width: 1440px;
+  margin-inline: auto;
+  padding-inline: 24px;
+  @media (width >= 48rem) {
+    padding-inline: 40px;
+  }
+  @media (width >= 64rem) {
+    padding-inline: 64px;
+  }
+}
+
+/* ── 기본 ────────────────────────────────────────────────── */
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    text-rendering: optimizeLegibility;
+  }
+  body {
+    background: var(--color-ink);
+    color: var(--color-paper);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    word-break: keep-all;
+    overflow-wrap: break-word;
+  }
+  a,
+  button:not(:disabled),
+  [role="button"],
+  [role="tab"],
+  summary,
+  label[for],
+  select {
+    cursor: pointer;
+  }
+  button:disabled {
+    cursor: not-allowed;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-steel);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+  ::selection {
+    background: var(--color-steel);
+    color: var(--color-ink);
+  }
+}
+
+/* ── 커스텀 커서: 포인트 컬러로 채운 화살표 (마우스 기기에서만) ──────────
+   기본 커서 자리에 그대로 그려서 지연이 없고, 흰 테두리 덕분에 어떤 배경에서도 보인다.
+   클릭 요소 위에서는 같은 스타일의 손가락. 이미지를 못 불러오면 원래 커서(auto / pointer)로 돌아간다. */
+@media (hover: hover) and (pointer: fine) {
+  html {
+    cursor: url("/cursors/arrow.svg") 3 2, auto;
+  }
+  a,
+  button:not(:disabled),
+  [role="button"],
+  [role="tab"],
+  summary,
+  label[for],
+  select {
+    cursor: url("/cursors/hand.svg") 12 3, pointer;
+  }
+  /* 사례 카드: 화살표 대신 「사이트 보기」 원이 커서가 된다 (Cursor.tsx가 켜졌을 때만) */
+  html.has-bubble [data-cursor-label],
+  html.has-bubble [data-cursor-label] * {
+    cursor: none;
+  }
+}
+
+/* Lenis 권장 스타일 */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-stopped {
+  overflow: clip;
+}
+
+/* ── 첫 진입 연출의 시작 상태 (JS · 모션 허용일 때만) ───────── */
+.js-motion [data-hero-line] > span {
+  transform: translate3d(0, 110%, 0);
+}
+.js-motion [data-hero-fade] {
+  opacity: 0;
+}
+
+/* ── 히어로 휴대폰 화면 흐름 ─────────────────────────────── */
+@keyframes rise {
+  to {
+    transform: translate3d(0, -50%, 0);
+  }
+}
+.screen-track {
+  animation: rise var(--dur, 60s) linear infinite;
+  animation-delay: var(--delay, 0s);
+  will-change: transform;
+}
+.screen-flow:hover .screen-track {
+  animation-play-state: paused;
+}
+
+/* ── 마지막 CTA 배경: 가로 줄이 좌우 번갈아 흐름 ───────────── */
+@keyframes slide-x {
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+.row-track {
+  display: flex;
+  width: max-content;
+  animation: slide-x var(--dur, 90s) linear infinite;
+  animation-delay: var(--delay, 0s);
+  will-change: transform;
+}
+.row-track[data-dir="right"] {
+  animation-direction: reverse;
+}
+
+/* 글자 밑으로 왼쪽부터 그어지는 1px 밑줄 (푸터 링크) */
+@utility link-line {
+  background-image: linear-gradient(currentColor, currentColor);
+  background-repeat: no-repeat;
+  background-position: 0 100%;
+  background-size: 0% 1px;
+  transition:
+    background-size 0.4s var(--ease-expo),
+    color 0.3s var(--ease-expo);
+  &:hover,
+  &:focus-visible {
+    background-size: 100% 1px;
+  }
+}
+
+/* 유리 패널: 뒤에 움직이는 화면이 있을 때만 사용 */
+@utility glass {
+  background: color-mix(in oklab, var(--color-ink) 62%, transparent);
+  -webkit-backdrop-filter: blur(14px) saturate(1.2);
+  backdrop-filter: blur(14px) saturate(1.2);
+  @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+    background: color-mix(in oklab, var(--color-ink) 96%, transparent);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .screen-track,
+  .row-track {
+    animation: none;
+  }
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* 전화 버튼 주변으로 퍼지는 고리 (스토리 장면) */
+@keyframes ring {
+  0% {
+    transform: scale(1);
+    opacity: 0.55;
+  }
+  100% {
+    transform: scale(1.18, 1.6);
+    opacity: 0;
+  }
+}
+.call-ring {
+  animation: ring 1.6s var(--ease-expo) infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .call-ring {
+    animation: none;
+    opacity: 0;
+  }
+}
+
+/* 서비스 예시: 전화 버튼 둘레로 얇은 고리가 퍼졌다 사라진다 */
+.demo-tap {
+  animation: demo-tap 1.8s var(--ease-expo) infinite;
+}
+@keyframes demo-tap {
+  from {
+    opacity: 0.9;
+    transform: scale(0.96);
+  }
+  to {
+    opacity: 0;
+    transform: scale(1.08);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .demo-tap {
+    animation: none;
+    opacity: 0;
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 8px, 0);
+  }
+}

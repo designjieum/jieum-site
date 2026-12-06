@@ -1,0 +1,6 @@
+/about /#founder-title 301
+/about/ /#founder-title 301
+# 이전 홈페이지 주소 → 새 주소
+/portfolio /work/ 301
+/portfolio/ /work/ 301
+/portfolio/* /work/ 301
