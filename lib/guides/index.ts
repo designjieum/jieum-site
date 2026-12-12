@@ -7,11 +7,14 @@ import g5 from "./05-ai-search-briefing";
 import g6 from "./06-no-photos";
 import g7 from "./07-domain-ownership";
 import g8 from "./08-first-screen-three-things";
+import g9 from "./09-before-ordering";
+import g10 from "./10-show-price";
+import g11 from "./11-service-trade-homepage";
 
 export type { Guide, GuideBlock, GuideCategory } from "./types";
 
 /** 새 글은 파일을 만들고 여기에 추가한다. 목록은 최신 글이 먼저 (같은 날이면 번호 순) */
-export const guides: Guide[] = [g1, g2, g3, g4, g5, g6, g7, g8].sort(
+export const guides: Guide[] = [g1, g2, g3, g4, g5, g6, g7, g8, g9, g10, g11].sort(
   (a, b) => b.published.localeCompare(a.published) || a.no - b.no,
 );
 
