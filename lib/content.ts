@@ -314,7 +314,8 @@ export const hiddenCost = {
  * firstLine: 그 사이트 첫 화면의 실제 문구. notes의 y는 PC 캡처(가로 960px 기준)에서 해당 화면이 시작하는 높이(px).
  * 화면 해설(notes)은 실제 화면을 보고 쓴 초안이다. 사장님 확인 후 확정한다.
  */
-type CaseNote = { y: number; title: string; text: string };
+/** shot: 휴대폰·태블릿에서 해설 위에 보여줄 섹션 캡처(가로 960). 없으면 PC 전체 캡처를 y 위치에서 잘라 보여준다. */
+type CaseNote = { y: number; title: string; text: string; shot?: { src: string; h: number } };
 type CaseGroup = "leak" | "clean" | "build" | "food" | "shop" | "stay" | "clinic" | "fit" | "care" | "pro" | "biz" | "edu";
 const showcaseOf = (name: string) => showcase.items.find((s) => s.name === name)!;
 const caseBase = (slug: string, name: string) => {
@@ -931,6 +932,23 @@ const caseDetails: Record<string, { pcH: number; notes: CaseNote[] }> = {
       { y: 4540, title: "마지막 화면은 업체 정보로 정리합니다.", text: "왼쪽에 전화와 카카오톡 버튼을, 오른쪽에 상호, 대표자, 해체재활용업 등록번호, 주소를 표로 두었습니다." },
     ],
   },
+  ontax: {
+    pcH: 5820,
+    notes: [
+      { y: 0, title: "「신고 마감 직전 세금 폭탄은 이제 끝.」", text: "남색 바탕 가운데에 제목과 세액공제 확인 버튼을 두고, 아래 상담 사진 위에 전담 채널 대화와 월간 리포트 예시를 겹쳐 올렸습니다.", shot: { src: "/images/work/ontax/note-01.webp", h: 501 } },
+      { y: 501, title: "지금 세무사무소에 답답한 점을 직접 체크하게 했습니다.", text: "연락 두절, 깜깜이 세금, 잦은 담당자 교체, 놓치는 절세 혜택을 체크 목록으로 두고, 하나라도 해당되면 아래 해결 방식으로 이어지게 했습니다.", shot: { src: "/images/work/ontax/note-02.webp", h: 554 } },
+      { y: 1055, title: "고민 네 가지가 어떻게 바뀌는지 같은 칸에 답했습니다.", text: "회신 시간, 리포트 날짜, 담당 인원, 공제 점검 항목을 큰 숫자로 쓰고, 칸마다 지금까지와 온택스를 위아래로 비교했습니다.", shot: { src: "/images/work/ontax/note-03.webp", h: 784 } },
+      { y: 1838, title: "말 대신 숫자로 보여줍니다.", text: "재계약률, 누적 컨설팅 건수, 평균 절세액, 회신 속도를 짙은 바탕 위에 네 칸으로 나란히 적었습니다.", shot: { src: "/images/work/ontax/note-04.webp", h: 252 } },
+      { y: 2090, title: "업종별 절세 사례를 탭으로 나눴습니다.", text: "IT 스타트업, 이커머스, 제조·유통을 고르면 사진과 함께 문제, 변화, 절감 금액이 바뀌게 했습니다.", shot: { src: "/images/work/ontax/note-05.webp", h: 509 } },
+      { y: 2599, title: "누가 맡는지 대표 세무사가 직접 나섭니다.", text: "사무실 사진을 어둡게 깔고 대표 세무사 사진 옆에 출신, 경력, 자문 이력과 2인 1조 담당 방식을 적었습니다.", shot: { src: "/images/work/ontax/note-06.webp", h: 436 } },
+      { y: 3035, title: "같은 기장료로 무엇이 다른지 표로 비교했습니다.", text: "소통 방식, 리포트 주기, 세무사 참여도, 오류 책임을 일반 세무사무소와 나란히 두고 온택스 칸에 테두리를 둘렀습니다.", shot: { src: "/images/work/ontax/note-07.webp", h: 422 } },
+      { y: 3457, title: "계약 전에 비용을 표로 먼저 보여줍니다.", text: "개인사업자, 성장형 법인, CFO 자문 요금을 세 칸으로 나누고, 가장 많이 고르는 요금에 표시와 진한 버튼을 붙였습니다.", shot: { src: "/images/work/ontax/note-08.webp", h: 631 } },
+      { y: 4088, title: "대표님이 할 일은 신청 하나뿐이라고 말합니다.", text: "신청, 세무사 배정, 무료 진단, 이관을 네 단계로 잇고, 단계마다 걸리는 시간과 받으시는 것을 적었습니다.", shot: { src: "/images/work/ontax/note-09.webp", h: 495 } },
+      { y: 4582, title: "세무사무소를 옮기기 전 질문을 모았습니다.", text: "자료 이관, 추가 비용, 위약금, 가산세 책임을 접었다 펴는 목록으로 두고 옆에 카톡 문의 버튼을 붙였습니다.", shot: { src: "/images/work/ontax/note-10.webp", h: 409 } },
+      { y: 4991, title: "고른 내용 그대로 진단을 신청합니다.", text: "사업자 유형과 상담 분야를 버튼으로 고르면 카톡으로 진단 결과를 받게 하고, 왼쪽에 받게 될 진단 내용 세 가지를 적었습니다.", shot: { src: "/images/work/ontax/note-11.webp", h: 440 } },
+      { y: 5431, title: "마지막 화면은 지금 연락이 되는지 알려줍니다.", text: "「온택스는 오늘도 켜져 있습니다.」 아래에 영업시간 안인지 밖인지 안내하고, 대표 세무사와 주소, 전화번호를 정리했습니다.", shot: { src: "/images/work/ontax/note-12.webp", h: 389 } },
+    ],
+  },
   cheongeum: {
     pcH: 4043,
     notes: [
@@ -1330,6 +1348,7 @@ const moreCases: [string, string, string, CaseGroup, string, string][] = [
   ["cheonglim", "청림 회계사무소", "회계사무소", "pro", "서울 강남", "투명한 숫자로 기업의 울창한 내일을 만듭니다."],
   ["dodum", "세무회계 돋움", "세무사", "pro", "서울 성수", "어려운 세법, 일상 언어로 풀어 드려요."],
   ["hyean", "세무회계 혜안", "세무사", "pro", "하남·미사·강동", "처음 상담부터 세무사가 직접 봅니다."],
+  ["ontax", "세무회계 온택스", "세무기장", "pro", "서울 강남", "신고 마감 직전 세금 폭탄은 이제 끝."],
   ["jeongpyo", "정표 감정평가사무소", "감정평가", "pro", "대전·세종·충청", "부동산의 가치, 바른 기준으로 매깁니다."],
   ["saebom", "새봄", "부동산 중개", "biz", "파주 운정", "새봄처럼 설레는 새 집, 새봄집이 찾아드려요."],
   ["hangyeol", "한결체결산업", "볼트·너트 제조", "biz", "김해", "단단하게 잇고, 오래 버팁니다."],
@@ -1484,6 +1503,7 @@ const caseInfo: Record<string, [string, string, string, string, boolean?]> = {
   teumsae: ["https://teumsae-ezz.pages.dev/", L, "1페이지 11섹션", "2일"],
   cleanstart: ["https://cleanstart-8z6.pages.dev/", L, "1페이지 10섹션", "3일"],
   goodbyecar: ["https://goodbyecar.pages.dev/", L, "1페이지 10섹션", "3일"],
+  ontax: ["https://ontaxaaccouting.pages.dev/", L, "1페이지 10섹션", "3일"],
   noteend: ["https://noteend.pages.dev/", L, "1페이지 12섹션", "2일"],
   jeongpyo: ["https://jeongpyo.pages.dev/", L, "1페이지 12섹션", "3일"],
   reborn: ["https://reborndental.pages.dev/", P, "11페이지", "10일"],
@@ -1588,6 +1608,10 @@ const conceptStory: Record<string, [string, string]> = {
   goodbyecar: [
     "정식 허가를 받은 관허 폐차장으로 기획했습니다. 전국 어디든 무료로 견인하고, 입고한 날 보상금 입금과 말소까지 끝내는 곳입니다.",
     "폐차 손님은 업체마다 부르는 값이 달라 어디가 진짜인지 모르고, 입금 직전에 돈이 깎일까 걱정합니다. 그래서 걱정 세 가지를 예시 화면으로 먼저 짚고, 받게 될 견적서를 항목별로 미리 보여줬습니다.",
+  ],
+  ontax: [
+    "서울 강남의 세무회계 사무소로 기획했습니다. 대표 세무사와 업종 전담 매니저가 2인 1조로 법인과 개인사업자의 기장을 맡는 곳입니다.",
+    "세무사무소를 바꾸려는 대표는 연락이 늦고, 마감 직전에야 세금을 알게 되는 것이 답답합니다. 그래서 그 고민을 먼저 체크하게 하고, 회신 시간과 리포트 날짜, 요금표를 상담 전에 먼저 보여줬습니다.",
   ],
   lumiclean: [
     "서울·경기의 청소 업체로 기획했습니다. 입주·이사 청소부터 사무실 청소까지 직영팀이 맡는 곳입니다.",

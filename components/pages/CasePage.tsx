@@ -269,7 +269,11 @@ function Notes({ c, src }: { c: Case; src: string }) {
               {c.notes.map((n, i) => (
                 <li key={n.title} data-note className="border-t border-paper/12 py-10 first:border-t-0 first:pt-0 lg:flex lg:min-h-[55svh] lg:flex-col lg:justify-center lg:border-t-0 lg:py-0">
                   <div className="mb-8 lg:hidden">
-                    <ShotCrop c={c} src={src} y={n.y} />
+                    {n.shot ? (
+                      <img src={n.shot.src} alt="" loading="lazy" width={960} height={n.shot.h} className="block h-auto w-full rounded-[6px] bg-paper/5" />
+                    ) : (
+                      <ShotCrop c={c} src={src} y={n.y} />
+                    )}
                   </div>
                   <h3 className="text-xl lg:grid lg:grid-cols-[2.5rem_1fr] lg:items-start font-bold leading-[1.45] tracking-[-0.02em] text-pretty break-keep md:text-2xl md:leading-[1.4]">
                     <span className="mb-3 flex items-center lg:mb-0 lg:h-[1lh]">
