@@ -109,7 +109,7 @@ export const showcase = {
     { industry: "볼트 제조", name: "세명산업", h: 3084, url: "https://semyungind.pages.dev/", status: "soon" },
     { industry: "필라테스 센터", name: "필라테스제이영", h: 9009, url: "https://pilatesjyoung.com/" },
     { industry: "집수리", name: "오케이집수리", h: 3127, url: "https://okhome.co.kr/" },
-    { industry: "간판 시공", name: "오렌지애드컴퍼니", h: 3326, url: "https://orangead.co.kr/" },
+    { industry: "간판 시공", name: "오렌지애드컴퍼니", h: 3550, url: "https://orangead.co.kr/" },
   ].map((item, i) => {
     const n = String(i + 1).padStart(2, "0");
     return {
@@ -932,6 +932,25 @@ const caseDetails: Record<string, { pcH: number; notes: CaseNote[] }> = {
       { y: 4540, title: "마지막 화면은 업체 정보로 정리합니다.", text: "왼쪽에 전화와 카카오톡 버튼을, 오른쪽에 상호, 대표자, 해체재활용업 등록번호, 주소를 표로 두었습니다." },
     ],
   },
+  keystone: {
+    pcH: 6691,
+    notes: [
+      { y: 0, title: "「겉모습만 번듯한 빌딩은 추천하지 않습니다.」", text: "건물 외벽 사진에 치수선과 점검 메모를 붙이고, 42개 항목 실사 리포트 예시를 겹쳐 올려 무엇을 확인해 주는지 첫 화면에서 보여줍니다.", shot: { src: "/images/work/keystone/note-01.webp", h: 520 } },
+      { y: 520, title: "매입 전에 놓치기 쉬운 실수 네 가지를 짚었습니다.", text: "부풀려진 수익률, 포털 속 거품 매물, 세금·대출 변수, 잔금 후 끝나는 중개를 카드로 나누고, 카드마다 무엇을 확인하는지 적었습니다.", shot: { src: "/images/work/keystone/note-02.webp", h: 568 } },
+      { y: 1088, title: "지금까지의 방식과 키스톤 이후를 나란히 비교했습니다.", text: "매물 소싱, 사전 검증, 사후 관리 세 가지를 번호로 나누고, 왼쪽의 불편이 오른쪽에서 어떻게 바뀌는지 화살표로 이었습니다.", shot: { src: "/images/work/keystone/note-03.webp", h: 860 } },
+      { y: 1948, title: "포털에 없는 매물을 문 사진으로 보여줍니다.", text: "아치형 문 너머 로비 사진 위에 비공개 매물 이야기를 올리고, 보유 매물 수와 비공개 비중을 큰 숫자로 적었습니다.", shot: { src: "/images/work/keystone/note-04.webp", h: 540 } },
+      { y: 2488, title: "거래 실적을 숫자 네 개로 정리했습니다.", text: "누적 자문 거래액, 비공개 매물 비중, 재의뢰 비율, 평균 절감액을 한 줄에 나란히 두고, 집계 기간을 아래에 밝혔습니다.", shot: { src: "/images/work/keystone/note-05.webp", h: 246 } },
+      { y: 2734, title: "검증 하나가 만든 차이를 실제 사례처럼 보여줍니다.", text: "건물 사진을 어둡게 깔고 갈등, 변화의 계기, 결과를 한 장에 정리한 뒤, 호가 대비 절감액과 아래 상담 버튼을 이어 두었습니다.", shot: { src: "/images/work/keystone/note-06.webp", h: 556 } },
+      { y: 3290, title: "일반 중개사무소와 같은 칸에서 비교했습니다.", text: "매물 소싱, 사전 검증, 협상 전략, 사후 관리 네 줄을 표로 두고, 키스톤 칸에만 체크 표시와 테두리를 둘렀습니다.", shot: { src: "/images/work/keystone/note-07.webp", h: 491 } },
+      { y: 3781, title: "대표 공인중개사가 직접 나섭니다.", text: "흑백 인물 사진 옆에 한 문장 각오와 경력, 함께 일하는 건축사·세무사·법무사 네트워크를 표로 적었습니다.", shot: { src: "/images/work/keystone/note-08.webp", h: 446 } },
+      { y: 4227, title: "계약 전에 알아야 할 것을 영상으로 풀었습니다.", text: "대표가 직접 설명하는 유튜브 영상을 크게 하나, 작게 셋 두어, 상담 전에 신뢰를 쌓을 수 있게 했습니다.", shot: { src: "/images/work/keystone/note-09.webp", h: 452 } },
+      { y: 4679, title: "문의부터 계약까지 네 단계를 시간과 함께 적었습니다.", text: "사전 진단, 파트너 배정, 매물 3선과 리포트 발송, 임장과 사후 관리를 한 줄로 잇고, 단계마다 걸리는 시간을 위에 적었습니다.", shot: { src: "/images/work/keystone/note-10.webp", h: 344 } },
+      { y: 5023, title: "상담에서 가장 조심스럽게 묻는 질문을 모았습니다.", text: "초기 비용, 당장 계약하지 않아도 되는지, 10억 미만도 가능한지 같은 질문을 접었다 펴는 목록으로 두고 옆에 카카오톡 문의 버튼을 붙였습니다.", shot: { src: "/images/work/keystone/note-11.webp", h: 385 } },
+      { y: 5408, title: "희망 예산을 고르면 비공개 매물 3선을 받게 했습니다.", text: "가용 자기자본과 주요 목적을 버튼으로 고르는 신청서를 두고, 왼쪽에 받아보시는 것 세 가지와 한 달에 받는 팀 수를 적었습니다.", shot: { src: "/images/work/keystone/note-12.webp", h: 588 } },
+      { y: 5996, title: "라운지까지 오는 길을 약도로 그렸습니다.", text: "역 출구에서 건물까지의 길을 선으로 그리고, 옆에 운영 시간과 100% 사전 예약, 주차 안내를 표로 정리했습니다.", shot: { src: "/images/work/keystone/note-13.webp", h: 323 } },
+      { y: 6319, title: "마지막 화면은 「자산의 중심을, 단단하게.」", text: "아치와 열쇠 로고 아래에 매물 조회 버튼을 한 번 더 두고, 등록번호와 대표전화 같은 사무소 정보를 표로 정리했습니다.", shot: { src: "/images/work/keystone/note-14.webp", h: 374 } },
+    ],
+  },
   ontax: {
     pcH: 5820,
     notes: [
@@ -1350,6 +1369,7 @@ const moreCases: [string, string, string, CaseGroup, string, string][] = [
   ["hyean", "세무회계 혜안", "세무사", "pro", "하남·미사·강동", "처음 상담부터 세무사가 직접 봅니다."],
   ["ontax", "세무회계 온택스", "세무기장", "pro", "서울 강남", "신고 마감 직전 세금 폭탄은 이제 끝."],
   ["jeongpyo", "정표 감정평가사무소", "감정평가", "pro", "대전·세종·충청", "부동산의 가치, 바른 기준으로 매깁니다."],
+  ["keystone", "키스톤 공인중개사사무소", "상업용 부동산 매입 자문", "biz", "서울 강남·성수", "겉모습만 번듯한 빌딩은 추천하지 않습니다."],
   ["saebom", "새봄", "부동산 중개", "biz", "파주 운정", "새봄처럼 설레는 새 집, 새봄집이 찾아드려요."],
   ["hangyeol", "한결체결산업", "볼트·너트 제조", "biz", "김해", "단단하게 잇고, 오래 버팁니다."],
   ["rankstudio", "랭크스튜디오", "플레이스 마케팅", "biz", "", "순위는 운으로 오르지 않습니다. 설계한 만큼 오릅니다."],
@@ -1402,12 +1422,14 @@ const liveNotes: Record<string, CaseNote[]> = {
     { y: 7440, title: "고민하는 사이에도 물은 샌다고 말합니다.", text: "마지막 화면에 전화, 카카오톡 사진 보내기, 이메일 견적 요청을 함께 두어 편한 방법으로 연락하게 했습니다." },
   ],
   orangead: [
-    { y: 0, title: "「문을 열게 만드는 간판」으로 시작합니다.", text: "불이 켜진 간판 사진 위에 간판의 목적을 제목으로 쓰고, 전화 상담과 사진 보내고 견적 받기 버튼을 나란히 두었습니다." },
-    { y: 540, title: "업체 세 곳에 따로 연락하던 불편을 짚었습니다.", text: "디자인, 제작, 설치를 따로 맡기면 생기는 문제를 번호로 정리하고, 한 곳에서 같은 톤으로 만든다는 답을 아래에 두었습니다." },
-    { y: 1010, title: "가게에 필요한 제작물을 크기 다른 칸으로 묶었습니다.", text: "대표 서비스인 간판·어닝은 크게, 현수막·전단지·스티커는 작게 두어 무엇이 중심인지 바로 보이게 했습니다." },
-    { y: 1560, title: "간판을 바꾼 가게의 전후를 비교합니다.", text: "같은 자리에서 찍은 시공 전후 사진을 밀어서 비교하게 하고, 옆에 다른 사례를 종류별로 함께 보여줍니다." },
-    { y: 2120, title: "상담부터 시공까지 다섯 단계로 정리했습니다.", text: "아이콘과 짧은 설명으로 과정을 한 줄에 놓아, 처음 간판을 맡기는 사장님도 순서를 미리 알 수 있게 했습니다." },
-    { y: 2600, title: "개업을 앞둔 사장님에게 말을 겁니다.", text: "「개업일은 다가오는데 간판이 아직이라면, 오늘 연락 주세요.」 옆에 전화, 카카오톡, 톡톡 상담을 버튼으로 모았습니다." },
+    { y: 0, title: "「가게 앞 사진 한 장이면, 간판 견적이 시작돼요.」", text: "실측 치수선을 그린 가게 앞 사진 위에 제목과 시공 지역을 올리고, 카톡으로 사진 보내기 버튼과 전화번호를 바로 아래에 두었습니다.", shot: { src: "/images/work/orangead/note-01.webp", h: 541 } },
+    { y: 541, title: "간판을 알아볼 때 가장 많이 묻는 세 가지를 먼저 답했습니다.", text: "견적, 제작 기간, 지금 간판을 다시 쓸 수 있는지를 첫 화면 바로 아래에서 짧게 답해, 전화하기 전의 궁금증부터 풀었습니다.", shot: { src: "/images/work/orangead/note-02.webp", h: 218 } },
+    { y: 759, title: "간판부터 현수막, 명함까지 아홉 가지를 한 화면에 모았습니다.", text: "가장 많이 찾는 채널간판과 간판 천갈이는 크게, 나머지는 작게 두고, 어떤 간판이 맞을지 모르는 사장님을 위한 사진 추천 칸을 함께 넣었습니다.", shot: { src: "/images/work/orangead/note-03.webp", h: 618 } },
+    { y: 1377, title: "동네마다 직접 달고 온 간판을 보여줍니다.", text: "시공 사례를 양주, 동두천, 남양주처럼 지역별로 나누고, 사진마다 동네와 업종, 시공 내용을 적어 우리 동네 사례를 바로 찾게 했습니다.", shot: { src: "/images/work/orangead/note-04.webp", h: 612 } },
+    { y: 1989, title: "화면 색과 간판 색이 다르다는 걱정을 짚었습니다.", text: "색상 견본을 든 손 사진 옆에, 시공 전에 실제 견본을 가게 앞에 대보고 색을 고르는 세 단계를 적었습니다.", shot: { src: "/images/work/orangead/note-05.webp", h: 381 } },
+    { y: 2370, title: "사진을 보낸 뒤 무엇이 진행되는지 다섯 단계로 정리했습니다.", text: "상담·견적부터 현장 실측, 디자인 시안, 제작, 시공·A/S까지 아이콘과 한 줄 설명으로 이어, 처음 간판을 맡기는 사장님도 순서를 알 수 있게 했습니다.", shot: { src: "/images/work/orangead/note-06.webp", h: 290 } },
+    { y: 2660, title: "오픈 날짜가 정해졌다면 오늘 시작하자고 말합니다.", text: "상호, 지역, 필요한 시공을 버튼으로 고르면 견적 내용이 복사되어 카톡 상담으로 이어지게 하고, 아래에 전화번호를 함께 두었습니다.", shot: { src: "/images/work/orangead/note-07.webp", h: 658 } },
+    { y: 3318, title: "마지막 화면에 시공 지역과 사업자 정보를 정리했습니다.", text: "양주, 동두천, 남양주, 구리, 의정부를 먼저 적고 서울·경기·인천 출장 상담을 덧붙여, 우리 동네도 되는지 바로 알 수 있게 했습니다.", shot: { src: "/images/work/orangead/note-08.webp", h: 233 } },
   ],
   ladog: [
     { y: 0, title: "로고를 첫 화면의 주인공으로 두었습니다.", text: "야자수 사진과 큰 로고, 체크무늬 띠로 미국 길거리 음식의 분위기를 만들어, 들어오자마자 어떤 가게인지 느끼게 했습니다." },
@@ -1477,7 +1499,7 @@ const caseInfo: Record<string, [string, string, string, string, boolean?]> = {
   okhome: ["https://okhome.co.kr/", L, "1페이지 8섹션", "2일", true],
   nusudaepyo: ["https://nusudaepyo.co.kr/", L, "1페이지 9섹션", "1일", true],
   nusulee: ["https://nusulee.co.kr/", S, "2페이지", "3일", true],
-  orangead: ["https://orangead.co.kr/", L, "1페이지 7섹션", "3일", true],
+  orangead: ["https://orangead.co.kr/", S, "6페이지 + 서비스 상세 9 + 시공 사례 게시판", "3일", true],
   ladog: ["https://ladogburrito.co.kr/", L, "1페이지 12섹션", "5일", true],
   pilatesjyoung: ["https://pilatesjyoung.com/", L, "1페이지 14섹션", "5일", true],
   seowol: ["https://swhr.co.kr/", S, "3페이지 + 게시판", "5일", true],
@@ -1504,6 +1526,7 @@ const caseInfo: Record<string, [string, string, string, string, boolean?]> = {
   cleanstart: ["https://cleanstart-8z6.pages.dev/", L, "1페이지 10섹션", "3일"],
   goodbyecar: ["https://goodbyecar.pages.dev/", L, "1페이지 10섹션", "3일"],
   ontax: ["https://ontaxaaccouting.pages.dev/", L, "1페이지 10섹션", "3일"],
+  keystone: ["https://keystone-web-85w.pages.dev/", L, "1페이지 12섹션", "3일"],
   noteend: ["https://noteend.pages.dev/", L, "1페이지 12섹션", "2일"],
   jeongpyo: ["https://jeongpyo.pages.dev/", L, "1페이지 12섹션", "3일"],
   reborn: ["https://reborndental.pages.dev/", P, "11페이지", "10일"],
@@ -1608,6 +1631,10 @@ const conceptStory: Record<string, [string, string]> = {
   goodbyecar: [
     "정식 허가를 받은 관허 폐차장으로 기획했습니다. 전국 어디든 무료로 견인하고, 입고한 날 보상금 입금과 말소까지 끝내는 곳입니다.",
     "폐차 손님은 업체마다 부르는 값이 달라 어디가 진짜인지 모르고, 입금 직전에 돈이 깎일까 걱정합니다. 그래서 걱정 세 가지를 예시 화면으로 먼저 짚고, 받게 될 견적서를 항목별로 미리 보여줬습니다.",
+  ],
+  keystone: [
+    "서울 강남·성수의 상업용 부동산 중개사무소로 기획했습니다. 가용 자금 10억~50억 원대의 예비 건물주와 사옥을 찾는 법인 대표가 주요 손님입니다.",
+    "수십억이 걸린 매입은 부풀려진 수익률과 숨은 위반건축물이 가장 무섭습니다. 그래서 42개 항목 실사 리포트 예시를 첫 화면에 올리고, 지금까지의 중개와 무엇이 다른지 비교표로 먼저 보여줬습니다.",
   ],
   ontax: [
     "서울 강남의 세무회계 사무소로 기획했습니다. 대표 세무사와 업종 전담 매니저가 2인 1조로 법인과 개인사업자의 기장을 맡는 곳입니다.",
@@ -1896,8 +1923,8 @@ const liveCases = [
     notes: liveNotes.orangead,
     group: "build" as CaseGroup,
     industry: "간판 시공",
-    region: "[확인 필요: 지역]",
-    firstLine: "지나가던 손님이 문을 열게 만드는 간판.",
+    region: "양주·동두천·남양주·구리·의정부",
+    firstLine: "가게 앞 사진 한 장이면, 간판 견적이 시작돼요.",
   },
   {
     ...caseBase("ladog", "L.A. DOG & BURRITO"),
